@@ -1,0 +1,26 @@
+{
+  "id": "industrial-agent-extensions",
+  "version": "0.14.4",
+  "contractVersion": 1,
+  "entry": "scripts/industry.py",
+  "catalog": "references/industries/registry.json",
+  "defaultSource": "auto",
+  "mode": "simulation",
+  "otherIndustryNames": [
+    "wastewater",
+    "污水处理",
+    "污水处理厂",
+    "wastewater treatment",
+    "污水厂",
+    "废水处理",
+    "transfer",
+    "转运作业",
+    "转运",
+    "输送线",
+    "环形输送线",
+    "campus",
+    "园区",
+    "园区三维"
+  ],
+  "gravurePacksCommit": "6ca7081ad67af5db61fc275fed735ad411a6c5ac"
+}

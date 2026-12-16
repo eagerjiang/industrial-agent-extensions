@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "industries": [
+    {
+      "id": "gravure",
+      "aliases": [
+        "凹版印刷",
+        "凹版印刷机",
+        "凹印",
+        "凹印机",
+        "gravure printing",
+        "凹版机",
+        "凹版",
+        "gravure press"
+      ],
+      "manifest": "gravure.json",
+      "preferred": "1.0.10",
+      "releases": {
+        "1.0.0": {
+          "format": "zip",
+          "sha256": "7f063b834289990a155e1b6a3890c3b685be58c4a113918b7d32feab03c68ed3",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "76d1f6c706a9b26547ef9f2aaeb2354d07789f7db4649f48ac948b7e93224eb3",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "87b2fe5f35fdf28bc57428ea665ea56539ec95649eedf33df7a21a0b99ee5065",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "1ed46f8f8bc809c5691d95bcf632224f13cdfe039144b02a034b60b5de11b512",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "081d19c3c618be5cc630b97f8edffc1e6446a9306ebbfc9468cacaa6d03dc57c",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "99faf723b1d2c2db0a05337d14bb5dd200d3f3e5670ff94a4cecd6f340a15a42",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "40cba95a77cbbe11b288142c7c2ca6060c571a9cb088e0ffa1958c15053d4f54",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "9e4a098935204b61ad8ea077409ea13f1349f5a396aa1f5a98278a34f1f6c3bc",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        },
+        "1.0.1": {
+          "format": "zip",
+          "sha256": "09332e2c2dab333760052616a1e220b2b30f9c99459f974d34ea467d19966754",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "b9b8ff852b119227490271ea00647d71263f076eb83e00138fcbd96173e80357",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "4b6a34ccc95a2ae3bb207d71670cd5dadae68536dc2b4d5baf8da8f137eb4151",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "bfce49a5b35aba5b6a7652c6134f89a4d7f41c3180294edf6f8f3b0d6e84157c",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "337433acc6df0e6e9d68d4c38ca517718d1cde6e9a6e27dbec101b1709626fa7",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "eb888f3c735da7ea6826750929af146cf0438c2c36083823ec6bba7f99fe0836",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "ca501c4ed027607bbdc0d379a821bd6927cbaaab963c1d8ee2511ec4ad7a4d70",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "9847341d61057ecc8c4a6b9035ff1ceb3d5d7d5f854be38c59eb540e15c2e6f0",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        },
+        "1.0.2": {
+          "format": "zip",
+          "sha256": "956799a5bf6c6068d6e23eccce0b8ba4c967814b1b0d9068494ffafd4f03f2ad",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "d52c603cc246eadaac1b6c1c9e30ffc2a6d5a324afe13771ede0da14e3545657",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "1712c9704e1191fe8ab43230a62b4496dcaaeb8a942577185b16aba0fca13a84",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "90879c656c8fbc429c830c58e15c7649b194b31a17381eb266cfb74c221b4b56",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "35f0106a707e15e9dd8c02747b9ae962d813a71545b0cc3650120fb8637fab4b",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "15f2319f44c58bec851f2a01b304ae527b610e8c4c645dca4dd041179439ac1f",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "31510de0a97931efdf69c443af0a83a6099075e79a655ad05a01c7c066bb24d8",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "139cd0afe5389f71a703438ebd9bccd6609e6a4f686a7a917a1e617b6d3efe60",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        },
+        "1.0.3": {
+          "format": "zip",
+          "sha256": "48ae382a6243539da69ba1274c18c61c332b1d475b8b5a0d8c5486de7caeac93",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "f6c568725a002d701b4bf73ff5857b565b637dd44719d2c003c6e3181318241a",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "c14b42b8d17310daa6f2b3d39c9ddb510895fca14585c8c083e61e9c1550ced1",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "4ea74b3a6fabb5578ac51cea20130aa7bfeedba266755ccfa32872c0966bb904",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "d1e6aa7b226bed3ac237b67284d9a23d139893b92b95ccd3fee4233886bb82db",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "6a03772e86c74aafcdcb97835a11248537d9afddba45e5e992edc93ed772707d",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "5ee26207b75644a4012a9581c000db4f7a1f3a9264c17421f24f6ca1caafc50c",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "3d8e18baf584cf1c9e9b7c5307bf434c568600c0641ee27417e475162f88e5a9",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        },
+        "1.0.4": {
+          "format": "zip",
+          "sha256": "0eaaf5a5953f75dfa7838d05391e0682b110f4c51d1d9924341b0d510848acfd",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "ddcf25e21dd0e52fa001d5cba4fb0c9c4c1c796e519cdb055ddeea171dbf023a",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "8ebedd74d828a3cc0f6112a1051bf13ce3434a599f725644a84be58c40c36bc5",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "e5bf5e38aa703efe45d5eb52f4ee3387aa547cc947cddc7e5973340518e27d19",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "70ba358d725d5c2d851aeb2e484144533f11595b480ad9be5916cf926b143422",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "01f2f70f931ba9e3b95e304cdb87267f2f5da0f6acd9fa5f523dd0304b218fd6",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "baa8cfecb23c0d2a986e497ffd16c43ec4798ac56ed26dac260a02b57ebb8f86",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "dcf2b37b0e8808d16b36fa3574981fba777a28dccda479c0bff7bcb0426ce105",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        },
+        "1.0.5": {
+          "format": "zip",
+          "sha256": "f95397c18cb4c23f043bfdcd90db4bd34bc92016e290b85965a7fd69a17811d5",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "04dfc729e723cc8071d5a2a16ab924354220b54b6959b94e217d3b16e6a72c87",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "48ca33d818d01d8e2dc7beac53115600164d2af70baad74f2113a17c912fc93f",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "b614eaadae2a10e726026d5fb609d1d584a9aa7c6cfc9d6e4e63fa5b185d4b0c",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "a144b73b6d122d9bd9b63194f886ce7e300ac9992fb738f0085d659700eacb37",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "a03be31966727c4dbe12328e1aca1fd0ab5a1ad23de11815a6f462bd4259efec",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "8e020a52270ddeb0298a62cab3961d5a2aa247d85d523cb7e8680f22c22fd3f8",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "d68b9f9979d5e1c517f0c6564cb51396f2cb93a0ad065ad28a6c712044bbe30a",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        },
+        "1.0.6": {
+          "format": "zip",
+          "sha256": "1a5a8fd3a1e6e6ad9d6b227fc5408c79d4559e7446661817f73a07f3a4af8b97",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "5d048c6773daa883c2031529ed45195b6ca6d9fb150b59044c822ab115b0b896",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "f6cd66d4aa6ddfde63b5bc068bbd0a3b0ab0f4d904a33cc6f1693fc7df67266d",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "cb855415eb6ec3a85b2562159687d0d7d1d3f087f9b45cb991c56ccb47c78bb8",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "a5dd2e813c89ace72f500cdc1a9ae839a1e8db594110e5b0170e4e44ab957baa",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "22a749ace387d952b01e12042d8d2506c2e491c90ed631ee2f4d5e5cf0e2a305",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "2e28a47845536aa920433565484fbdee2579682ad3f99df37a85dc67da364a8e",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "e1e72f2136bd0366e44fbab35f0b3cd660083de1efcc31d695b65b91573e5fa0",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        },
+        "1.0.7": {
+          "format": "zip",
+          "sha256": "138593c588951cb075cc1be1bfa9de24b83a02f6b051a3acb7b17631fb9efc56",
+          "plugin": {
+            "min": "0.14.1",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "f11cef4e90a0edfdb40838227f6cdee1467f6283b1cb112d6cda21b0b8d47357",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "beb3ae95dfd507155614ae1c11437253364cb15871a8f1464f80a0c020fd58fb",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "4c55e1b5dced2c545bae572ee5627c9b8cd4360965cde9e068fda449fa5b4a28",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "a0849baaf101ef3c802c61aba35fd77a24a97961f501e2d060478fea593f19e8",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "bc19cba482d9b251cd2c282e38776f7007c6fa7d15f82b385144da9703e25612",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "802d770a2921e5ab9f204f053da53fa4a0773647d982bfc5a6c87a899154d8e3",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "c067a8c908b9cfc2930c5009df671221bfa44f017ca77423f6b56915d8b72083",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        },
+        "1.0.8": {
+          "format": "zip",
+          "sha256": "ed1459cca49ad912da6ccdcb84501e79da95ef18046a385151be061d2fbee9ed",
+          "plugin": {
+            "min": "0.14.2",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "18b2b19ed4443cbcaa07f963401cabd286c7b118a6d73c1141885b0e854c26b4",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "a5b634663e15a81f9800c5bbd1c73a654210fc40864ce8aebd6495841b0b63a4",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "266770caab2172f145137d53a744fd7132907e4d7f9159f4eb754378719ee868",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "e8073a057e14df4aebe8beccfeda5b7f02324542b147fb662505131c6c25d936",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "6ca47c5aa3d94912b7cbbe96f244d7d80db45bc9d740d2604d81e18fffb037ad",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "ac43e3aa4ded320c4e4c94a96186ff556008ea140460b63e2e63874637d5f6e6",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "bc449481299a5da7aa8a3f27ae5bb2f607dcbd734ca7c2df260f397d7310d9e1",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        },
+        "1.0.10": {
+          "format": "zip",
+          "sha256": "f10c6cbead894116903552948eb5f09f48ebd639726f3b6aa80b1f16c14ae680",
+          "plugin": {
+            "min": "0.14.2",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "775c0c2eb69744c00cc575a7613c3467130deb2d807a9d6273198d16499266d6",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "3137b09063c027375dad41b75d0aee4d262ce3c83058d4730bbf297d10e3a995",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "9ce3cf1813cb5fe395c8d058981898859490608d2daac9b60a3c76d97b7e9de0",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "7a032b1374c10a5ce67df38992256631c0d46a639193f605a12b890be0b6752e",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "552842d1dfc04d7f00f2a73572c8aa2772901c60bab0698f28a11f68c8495b2b",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "95d3962867e129155358046c9305ede80a3404f246655c1792e1bc22fa98a75a",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "a601e96c8680d5ded3f8962b4b07657ebb57efba05572c0b8522347aef55a085",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
+        }
+      },
+      "modules": {
+        "registration": [
+          "套准监测",
+          "套准检测",
+          "套准监控",
+          "套准历史"
+        ],
+        "preparation": [
+          "生产准备",
+          "配方准备"
+        ],
+        "engineering": [
+          "工艺调试",
+          "相位调试"
+        ],
+        "configuration": [
+          "机型配置",
+          "设备配置"
+        ],
+        "metallic": [
+          "金属部件",
+          "金属卷架"
+        ],
+        "overview": [
+          "三维总览",
+          "3D总览",
+          "3D整线",
+          "三维整线"
+        ],
+        "hmi": [
+          "整机HMI",
+          "整机界面"
+        ]
+      }
+    }
+  ]
+}
