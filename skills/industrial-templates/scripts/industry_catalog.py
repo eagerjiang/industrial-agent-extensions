@@ -48,6 +48,44 @@ def check_channel(channel):
             check_url(channel[name])
 
 
+def _read_zip(opener, url, maximum):
+    """Resume a short HTTP body in memory. The caller still checks the pinned SHA-256."""
+    data = bytearray()
+    total = None
+    for _ in range(16):
+        start = len(data)
+        request = urllib.request.Request(url)
+        if start:
+            request.add_header('Range', f'bytes={start}-')
+        with opener.open(request, timeout=12) as reply:
+            if not start:
+                if reply.status != 200:
+                    raise ValueError('公开资源响应异常')
+                length = reply.headers.get('Content-Length')
+                if length is None:
+                    return reply.read(maximum + 1)
+                if not re.fullmatch(r'[0-9]{1,10}', length) or not 0 < int(length) <= maximum:
+                    raise ValueError('公开资源长度异常或超限')
+                total = int(length)
+            elif (reply.status != 206 or
+                  reply.headers.get('Content-Range') != f'bytes {start}-{total - 1}/{total}'):
+                raise ValueError('行业包续传范围不一致')
+            try:
+                while len(data) < total:
+                    block = reply.read(min(65536, total - len(data)))
+                    if not block:
+                        break
+                    data.extend(block)
+            except (OSError, http.client.IncompleteRead):
+                if len(data) == start:
+                    raise
+        if len(data) == total:
+            return bytes(data)
+        if len(data) == start:
+            break
+    raise Unavailable('行业包传输中断，请稍后重试')
+
+
 def download(url, maximum):
     parts = check_url(url)
     handlers = [NoRedirect()]
@@ -55,10 +93,13 @@ def download(url, maximum):
         handlers.append(urllib.request.ProxyHandler({}))
     opener = urllib.request.build_opener(*handlers)
     try:
-        with opener.open(url, timeout=12) as reply:
-            if reply.status != 200:
-                raise ValueError('公开资源响应异常')
-            data = reply.read(maximum + 1)
+        if parts.path.endswith('.zip'):
+            data = _read_zip(opener, url, maximum)
+        else:
+            with opener.open(url, timeout=12) as reply:
+                if reply.status != 200:
+                    raise ValueError('公开资源响应异常')
+                data = reply.read(maximum + 1)
     except urllib.error.HTTPError as error:
         error.close()
         kind = Unavailable if error.code in (502, 503, 504) else ValueError
