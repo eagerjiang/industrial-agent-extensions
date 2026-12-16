@@ -124,6 +124,17 @@ def decide(request, registry, root, roots, old):
         matches = ['hmi']
     if whole and re.search(r'只[要需做想改加用]|仅|单独|局部', text):
         return {'status': 'clarify', 'reason': '请核实需要整套项目还是指定模块'}
+    if identity == 'gravure' and not whole:
+        if 'history' in matches and 'registration' in matches and not re.search(r'和|以及|、|同时', text):
+            matches.remove('registration')
+        if not matches and re.search(r'(?:三维|3d)\s*(?:模型|总览|整线|场景|示范|项目|界面|展示|可视化)?[。！! ]*$', text):
+            matches = ['overview']
+    # A spatial or level demo is a single template, with no separately packaged pages.
+    standalone = ((identity in ('transfer', 'campus') and re.search(r'三维|3d|场景|仿真|示范', text))
+                  or (identity == 'wastewater' and re.search(r'液位|回放|模拟|示范', text)))
+    if standalone and named and not matches and not item.get('modules'):
+        return {'status': 'matched', 'industry': identity, 'module': None,
+                'scope': 'full', 'evidence': sorted({key for key, _ in facts} | {'request'})}
     if not whole and (len(matches) > 1 or (local and not matches)):
         return {'status': 'clarify', 'reason': '请核实需要的模块，不自动扩大为整包'}
     module = matches[0] if matches and not whole else None

@@ -19,7 +19,7 @@ from workspace_data import workspace_context
 # Only the isolated history chart has a reviewed file and dependency boundary so far.
 COMPONENT = 'registration-history'
 TARGET = 'src/components/RegistrationHistoryChart.vue'
-PACKS = ('registration', 'preparation', 'engineering')
+PACKS = ('registration', 'history', 'preparation', 'engineering')
 DEPENDENCIES = (
     'src/components/charts/HmiChart.vue', 'src/components/charts/options.ts',
     'src/components/charts/runtime.ts', 'src/domain/processEngineering.ts', 'src/i18n/index.ts',

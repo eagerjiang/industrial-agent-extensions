@@ -122,7 +122,7 @@ Agent 先结合客户意图、工程说明、当前实现和资料判断任务�
 
 - decision.status 为 matched 时核对 industry、scope、module 和 evidence。完整应用按上文先 scan 再 sync，可用 sync --request 复核任务。局部示范用 fetch --request。独立获取不需要业务根。已明确行业和模块时可直接指定 --industry 与 --module，不用客户记参数。
 - none 表示不必获取。clarify 表示线索冲突或范围不清，先用现有工程消歧，仍无法判断才询问客户。unsupported 表示本地没有已登记模板。确有生成要求且可能属于新行业时，可用 fetch --request 更新签名索引再匹配。仍无包时按无包流程开发。不把缺少 resource 的回执当作下载成功。只读问答及改文案、布局等无需调用获取命令。
-- 凹印单项可选 registration 套准监测、preparation 生产准备、engineering 工艺调试、configuration 机型配置、metallic 金属部件、overview 三维总览、hmi 整机界面。hmi 需要 preparation 和 overview，依赖必须同版。多项局部功能逐项确认范围后分别取用，共用缓存。没有单独模块的功能不自动改取整包。已缓存的完整包校验通过后可直接复用。
+- 凹印单项可选 registration 套准监测、history 套准历史、preparation 生产准备、engineering 工艺调试、configuration 机型配置、metallic 金属部件、overview 三维总览、hmi 整机界面。hmi 需要 preparation 和 overview，依赖必须同版。多项局部功能逐项确认范围后分别取用，共用缓存。没有单独模块的功能不自动改取整包。已缓存的完整包校验通过后可直接复用。
 
 公开模板不需要客户登录或令牌。自动来源为维护者配置的 INDUSTRIAL_AGENT_PACKS 绝对目录、intranet 或 online，选用第一个已配置的来源。目录中保留 行业标识-版本.zip 和 modules/行业标识-版本-模块.zip。配置了离线目录或内网时，该来源不可用就报告，不能自动转公网。仅向登记地址请求签名索引或目标包，不上传工程、客户资料或需求。没有允许的来源时说明影响，保留工程，可继续独立的通用开发。用 fetch 获取资源不代表授权执行包内脚本、安装依赖或覆盖工程。
 
@@ -146,7 +146,7 @@ python scripts/industry.py sync --business-root "$DEMO" --industry 污水处理 
 
 客户说“只升级套准历史，保留六色配置和企业主题”时，先核对当前工程、实际采用的版本、客户改动及共享依赖。自然语言匹配返回 review 时不要按首次生成处理。客户不需要输入命令或选择角色。下面的操作由 Agent 在已授权范围内执行。
 
-当前自动合并支持凹印套准历史组件 `src/components/RegistrationHistoryChart.vue`。来源可以是 registration、preparation 或 engineering，整机示范取实际提供组件的 preparation。只支持业务根内明确登记的项目。若实际工程将历史曲线写在 Press.vue 等其他位置，或需要替换共享依赖，按当前工程逐项比较和验证，不移植整份模板。控制、通信或权限变化需按跨端流程另行核实。
+当前自动合并支持凹印套准历史组件 `src/components/RegistrationHistoryChart.vue`。来源可以是 registration、history、preparation 或 engineering，整机示范取实际提供组件的 preparation。只支持业务根内明确登记的项目。若实际工程将历史曲线写在 Press.vue 等其他位置，或需要替换共享依赖，按当前工程逐项比较和验证，不移植整份模板。控制、通信或权限变化需按跨端流程另行核实。
 
 **首次采用**　在工程接入和预检通过后，核实项目相对路径、基础 Demo 来源和版号，已知版本记入项目条目的 revision。采用原始组件后，在定制前登记基线。只查看、下载或安装插件不登记。使用项目实际采用版本，不能把当前索引的首选版当作工程旧版。已采用整包时可直接复用缓存，缺少独立模块时先按已核实的原版 fetch。已有定制且无可靠基线时，先在隔离副本重建原版并比较，禁止覆盖定制来通过登记检查。
 

@@ -29,10 +29,10 @@ def catalog(roots, source=None):
     if 'distribution' not in installed:
         industry_catalog.compatible(installed, {'industries': []})
         manifest = json.loads((PLUGIN / 'extension.json').read_text(encoding='utf-8'))
-        if 'gravurePacksCommit' in manifest:
-            revision = manifest['gravurePacksCommit']
+        if 'packsCommit' in manifest or 'gravurePacksCommit' in manifest:
+            revision = manifest.get('packsCommit', manifest.get('gravurePacksCommit'))
             if not isinstance(revision, str) or not re.fullmatch('[0-9a-f]{40}', revision):
-                raise ValueError('凹印资源提交号无效')
+                raise ValueError('行业资源提交号无效')
             base = 'https://raw.githubusercontent.com/eagerjiang/industrial-agent-extensions/' + revision
             return installed, {'online': base}, {'source': 'builtin', 'packsCommit': revision}
         return installed, {}, {'source': 'builtin'}

@@ -4,6 +4,7 @@ EXAMPLES = 'skills/hmi-screen-design/examples/industrial-3d'
 GENERATOR = EXAMPLES + '/scripts/create-project.mjs'
 SKILLS = {
     'registration': 'registration-monitor-ui',
+    'history': 'registration-history-ui',
     'preparation': 'gravure-production-preparation-ui',
     'engineering': 'gravure-process-engineering-ui',
     'configuration': 'gravure-machine-configuration',
@@ -41,7 +42,7 @@ def check_files(module, files):
             raise ValueError('模块混入额外资源')
     if module in SKILLS:
         required = [prefixes[0] + '/SKILL.md']
-        if module in ('registration', 'preparation', 'engineering'):
+        if module in ('registration', 'history', 'preparation', 'engineering'):
             required.extend(prefixes[0] + '/' + path for path in (
                 'assets/starter/package-lock.json', 'assets/starter/src/App.vue', 'scripts/create-project.mjs'))
         elif module == 'metallic':

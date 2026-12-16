@@ -14,7 +14,7 @@
         "gravure press"
       ],
       "manifest": "gravure.json",
-      "preferred": "1.0.10",
+      "preferred": "1.0.11",
       "releases": {
         "1.0.0": {
           "format": "zip",
@@ -485,14 +485,64 @@
               ]
             }
           }
+        },
+        "1.0.11": {
+          "format": "zip",
+          "sha256": "4f6d3f369721bf6dae67bbcc9891bf5ad94bacbc295a5afa61c8c3b5639db2a1",
+          "plugin": {
+            "min": "0.14.2",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "gravure": 1
+          },
+          "sources": {
+            "offline": true
+          },
+          "modules": {
+            "registration": {
+              "sha256": "c99433c34c00d38c8d07b5e901deacf62f506b858ae039967d0cfb82a0caaba4",
+              "requires": []
+            },
+            "history": {
+              "sha256": "61ef256123db10b2c8c413cc34b3d54f06aa9bbef650fc9f6ea82b764fc8956a",
+              "requires": []
+            },
+            "preparation": {
+              "sha256": "21d20fcc8606af37789ce19a98eafcf30e70240938a99eb537b19a25745f931c",
+              "requires": []
+            },
+            "engineering": {
+              "sha256": "644459d5a01453dfa622d8f4fc49f5d7a0ad0c9d2ffa012f6359cf2dfaf9656c",
+              "requires": []
+            },
+            "configuration": {
+              "sha256": "40ed7ec40884348c24b5c9c98bc237d090589e876a1b3e91d0b59bc98be2e35b",
+              "requires": []
+            },
+            "metallic": {
+              "sha256": "eee3d6d5312840f3d228666a9604771d64378c9e3badb83e1e86a6bd87dbc907",
+              "requires": []
+            },
+            "overview": {
+              "sha256": "be329d592a4bf77cea0d2e6b0faf36b1dad2af6006a1b177c49f435d7a2a5cb8",
+              "requires": []
+            },
+            "hmi": {
+              "sha256": "2cf3e13fc43ed56aa5601b8c42378630cecf5a2e6d59b661ce47aea67656642d",
+              "requires": [
+                "preparation",
+                "overview"
+              ]
+            }
+          }
         }
       },
       "modules": {
         "registration": [
           "套准监测",
           "套准检测",
-          "套准监控",
-          "套准历史"
+          "套准监控"
         ],
         "preparation": [
           "生产准备",
@@ -514,12 +564,116 @@
           "三维总览",
           "3D总览",
           "3D整线",
-          "三维整线"
+          "三维整线",
+          "三维模型",
+          "3D模型",
+          "三维界面",
+          "3D界面"
         ],
         "hmi": [
           "整机HMI",
           "整机界面"
+        ],
+        "history": [
+          "套准历史",
+          "套准偏差历史",
+          "历史曲线",
+          "历史趋势",
+          "偏差历史"
         ]
+      }
+    },
+    {
+      "id": "wastewater",
+      "aliases": [
+        "污水处理",
+        "污水处理厂",
+        "wastewater treatment",
+        "污水厂",
+        "废水处理"
+      ],
+      "preferred": "1.1.0",
+      "releases": {
+        "1.0.0": {
+          "sha256": "c1544d76ff152b6a5edcfaab2536319713b330a767024d1c98822ae08c208716",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "level-playback": 1
+          },
+          "sources": {
+            "offline": true
+          }
+        },
+        "1.1.0": {
+          "format": "zip",
+          "sha256": "c543d2c5cb3c9bac67a4f63daed4d1fc36d957e60226a0d219e25344d9e94e8f",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "level-playback": 1
+          },
+          "sources": {
+            "offline": true
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer",
+      "aliases": [
+        "转运作业",
+        "转运",
+        "输送线",
+        "环形输送线",
+        "吊运交接",
+        "港机交接",
+        "吊运仿真"
+      ],
+      "preferred": "1.0.0",
+      "releases": {
+        "1.0.0": {
+          "format": "zip",
+          "sha256": "e6bbf840db4edff18ed5db286e715937c76ab8f622c2371a989799efe07c708a",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "spatial": 1
+          },
+          "sources": {
+            "offline": true
+          }
+        }
+      }
+    },
+    {
+      "id": "campus",
+      "aliases": [
+        "园区",
+        "园区三维"
+      ],
+      "preferred": "1.0.0",
+      "releases": {
+        "1.0.0": {
+          "format": "zip",
+          "sha256": "51ab92507eb5dc3c7c7e84b2adfe13a6d7e8507a04586ab9619351f895b1ef23",
+          "plugin": {
+            "min": "0.14.0",
+            "before": "1.0.0"
+          },
+          "dependencies": {
+            "spatial": 1
+          },
+          "sources": {
+            "offline": true
+          }
+        }
       }
     }
   ]

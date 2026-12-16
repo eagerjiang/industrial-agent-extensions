@@ -1,0 +1,10 @@
+{
+  "id": "industrial-agent-extensions",
+  "version": "0.14.4",
+  "contractVersion": 1,
+  "entry": "scripts/industry.py",
+  "catalog": "references/industries/registry.json",
+  "defaultSource": "auto",
+  "mode": "simulation",
+  "packsCommit": "861398a2381cf5e5ba754b3da5fea21814c52125"
+}
