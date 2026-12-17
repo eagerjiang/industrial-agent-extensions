@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "industry": "gravure",
+  "scope": "需求与静态证据核对，按客户任务选用功能。标识均为逻辑名称，不对应设备地址。",
+  "dimensions": {
+    "line": "同一生产线",
+    "unit": "安装色组，保留安装身份和走料顺序",
+    "follower": "首单参与且非基准的色组，实际生效后重新核对",
+    "axis": "收放卷端与轴号",
+    "section": "张力区段，按客户走料和张力划分",
+    "end": "放卷端或收卷端",
+    "event": "报警源、对象与事件实例",
+    "session": "操作人和当前会话"
+  },
+  "contracts": {
+    "measurement": ["源定义与采样位置", "原始类型", "量纲、单位、倍率、偏移和方向", "质量与时间戳", "消费者及显示换算"],
+    "request": ["权限和适用工况", "参数范围与联锁依据", "写入对象或服务", "会话与请求标识", "写应答", "控制器或服务受理", "执行结果", "独立状态读回和完成条件"],
+    "independentFeedback": ["同一设备、对象、方向和有效配方", "同一会话与本次请求的关联证据", "受理及执行结果分别核实", "来源独立于请求、应答和界面缓存", "反馈采样时间、质量与有效期", "按原件核对目标、容差、时限与持续条件"],
+    "recovery": "断线或过期时标未知，暂停依赖操作。超时先按原请求对账，禁止自动重发。复核新会话与反馈时效。",
+    "statistics": "按有效对象、方向和时间窗统计。保留真零，缺样留空，参考或公差变化分段。套准合格率不代表印品良率。"
+  },
+  "missingEvidence": {
+    "scope": "先核实对象身份和适用范围，不按安装数量推断首单、基准或张力区段。",
+    "request": "请求路径、权限、联锁或完成依据未核实时禁用相关操作，不发送、不自动重试。",
+    "measurement": "保留未知和无效状态，缺样留空，不能补零、套用仿真数据或沿用过期值。",
+    "state": "状态保持未知，不能作为放行条件或完成依据。",
+    "setpoint": "核实控制侧生效目标，不能由草稿、下发值或写应答回填。",
+    "record": "核实服务、记录标识、时间和质量，未查到记录不能推断事件未发生。",
+    "derived": "依赖量或算法依据不足时不计算，局部缺样不影响其他有效方向。",
+    "configuration": "从机型清单与实际工程核实，不沿用模板配置。",
+    "view": "仅核对本地界面选中对象，不推断运行状态。",
+    "draft": "保留本地编辑状态，不推断已保存或生效。"
+  },
+  "features": {
+    "overview": {
+      "title": "机型与整线总览",
+      "roles": ["hmi"],
+      "uses": ["motion.state", "motion.speed", "recipe.activeUnits", "reels.activeAxis", "alarms.active"],
+      "rule": "总览、详情、三维和报警共用对象身份，界面选中不改变设备状态。",
+      "fields": {
+        "structure": {"scope":"line", "kind":"configuration", "type":"structure", "meaning":"安装色组、收放卷轴及走料顺序，按原机型核实"},
+        "selected": {"scope":"session", "kind":"view", "type":"id", "meaning":"当前查看对象"}
+      }
+    },
+    "recipe": {
+      "title": "配方与生产准备",
+      "roles": ["hmi", "controller"],
+      "uses": ["overview.structure", "motion.state", "access.permissions"],
+      "rule": "区分个人草稿、库版本、首单目标与实际生效版本。换方后重核参与组、基准和逐组参数。",
+      "fields": {
+        "draft": {"scope":"session", "kind":"draft", "type":"recipe", "meaning":"材料、参与组与逐组参数草稿"},
+        "save": {"scope":"line", "kind":"request", "type":"recipe", "meaning":"保存配方", "feedback":["recipe.storedVersion"], "completion":"库中回读同一配方的新版本，另查当前生效版本，不能由保存结果推断已应用。"},
+        "storedVersion": {"scope":"line", "kind":"state", "type":"version", "meaning":"配方库回读的身份和版本"},
+        "apply": {"scope":"line", "kind":"request", "type":"version", "meaning":"请求应用指定配方版本", "feedback":["recipe.activeVersion","recipe.activeUnits","recipe.reference"], "completion":"核对运行侧配方身份、版本、参与组和基准均与本次目标一致，另查逐组设定。"},
+        "activeVersion": {"scope":"line", "kind":"state", "type":"version", "meaning":"运行侧生效的配方身份和版本"},
+        "activeUnits": {"scope":"line", "kind":"state", "type":"idList", "meaning":"本单实际参与组及顺序"},
+        "reference": {"scope":"line", "kind":"state", "type":"id", "meaning":"本单基准组"},
+        "ready": {"scope":"unit", "kind":"state", "type":"conditions", "meaning":"版辊、参数及准备条件逐项反馈"}
+      }
+    },
+    "motion": {
+      "title": "启停与线速度",
+      "roles": ["hmi", "controller"],
+      "uses": ["recipe.ready", "access.permissions", "alarms.active"],
+      "rule": "启停分别核实受理、运动阶段和实际速度，不能单凭目标速度或请求成功推断运行状态。",
+      "fields": {
+        "permissives": {"scope":"line", "kind":"state", "type":"conditions", "meaning":"启动条件、联锁及阻止原因"},
+        "start": {"scope":"line", "kind":"request", "type":"action", "meaning":"启动请求", "requires":["motion.permissives"], "feedback":["motion.state","motion.speed"], "completion":"核对启动对应的运行阶段及实际速度，按客户定义的阶段、时限和速度条件确认。"},
+        "stop": {"scope":"line", "kind":"request", "type":"action", "meaning":"正常停止请求", "feedback":["motion.state","motion.speed"], "completion":"核对已停阶段及实际速度，停稳判据、容差和持续时间取自设备资料。"},
+        "setSpeed": {"scope":"line", "kind":"request", "type":"number", "quantity":"线速度", "meaning":"速度设定请求", "feedback":["motion.target","motion.speed"], "completion":"分别核对目标是否被接受和实测是否达到工艺要求，升降速过程保留中间状态。"},
+        "target": {"scope":"line", "kind":"setpoint", "type":"number", "quantity":"线速度", "meaning":"控制侧生效目标"},
+        "speed": {"scope":"line", "kind":"measurement", "type":"number", "quantity":"线速度", "meaning":"实际线速度"},
+        "state": {"scope":"line", "kind":"state", "type":"enum", "meaning":"实际运动阶段"}
+      }
+    },
+    "reels": {
+      "title": "收放卷与接料",
+      "roles": ["hmi", "controller"],
+      "uses": ["overview.structure", "overview.selected"],
+      "rule": "独立核实端、轴、卷材及接料条件。估算余量需材料和算法依据。",
+      "fields": {
+        "diameter": {"scope":"axis", "kind":"measurement", "type":"number", "quantity":"长度", "meaning":"轴上卷径"},
+        "remaining": {"scope":"axis", "kind":"derived", "type":"number", "quantity":"长度", "meaning":"估算剩余料长"},
+        "switch": {"scope":"end", "kind":"request", "type":"id", "meaning":"切换工作轴", "feedback":["reels.activeAxis","reels.spliceState"], "completion":"核对同一端的工作轴已切至目标轴。涉及接料时另查对应接料结果。"},
+        "activeAxis": {"scope":"end", "kind":"state", "type":"id", "meaning":"实际工作轴"},
+        "spliceState": {"scope":"end", "kind":"state", "type":"enum", "meaning":"接料阶段与结果"}
+      }
+    },
+    "tension": {
+      "title": "分区张力",
+      "roles": ["hmi", "controller"],
+      "uses": ["reels.activeAxis"],
+      "rule": "投入状态、控制目标与实测张力分开。按区段核实张力定义、单位及收卷曲线。",
+      "fields": {
+        "enabled": {"scope":"section", "kind":"state", "type":"boolean", "meaning":"实际投入状态"},
+        "set": {"scope":"section", "kind":"request", "type":"number", "quantity":"张力", "meaning":"区段张力设定请求", "feedback":["tension.enabled","tension.target","tension.actual"], "completion":"核对同一区段投入、目标及测量质量，按实际工艺单独判断张力是否稳定。"},
+        "target": {"scope":"section", "kind":"setpoint", "type":"number", "quantity":"张力", "meaning":"生效张力目标"},
+        "actual": {"scope":"section", "kind":"measurement", "type":"number", "quantity":"张力", "meaning":"实测张力"}
+      }
+    },
+    "process": {
+      "title": "工艺调试与预对版",
+      "roles": ["hmi", "controller"],
+      "uses": ["recipe.activeVersion", "recipe.activeUnits", "recipe.reference", "motion.state"],
+      "rule": "运行微调不改写配方版本。相位记录按配方、版辊和遍次核实，保存记录不产生运动，批量执行逐组核实。",
+      "fields": {
+        "adjust": {"scope":"unit", "kind":"request", "type":"parameters", "meaning":"按配置微调烘箱、刮刀、递墨或涂布参数", "feedback":["process.applied"], "completion":"逐组、逐参数核对应用后的运行值。温度等过程量另验，不能用设定值代替。"},
+        "applied": {"scope":"unit", "kind":"state", "type":"parameters", "meaning":"运行侧已应用参数与版本"},
+        "temperature": {"scope":"unit", "kind":"measurement", "type":"number", "quantity":"温度", "meaning":"烘箱实测温度"},
+        "preRegister": {"scope":"follower", "kind":"request", "type":"parameters", "meaning":"按工艺请求预对版", "feedback":["process.phase","process.result"], "completion":"按配方、版辊、遍次和组核对本次结果及相位，逐组保留部分完成和未知结果。"},
+        "phase": {"scope":"follower", "kind":"measurement", "type":"number", "quantity":"相位", "meaning":"当前相位，核实角度或长度表达"},
+        "result": {"scope":"follower", "kind":"state", "type":"enum", "meaning":"本次预对版逐组执行结果"}
+      }
+    },
+    "registration": {
+      "title": "检测、锁标与套准",
+      "roles": ["hmi", "controller"],
+      "uses": ["recipe.activeUnits", "recipe.reference", "motion.speed"],
+      "rule": "按参与顺序核实跟前色或跟基准，排除自引用和环。检测、锁标、跟踪和偏差合格分别判断。基准及未参与组不计算自身偏差。",
+      "fields": {
+        "detected": {"scope":"unit", "kind":"state", "type":"boolean", "meaning":"色标检测有效"},
+        "locked": {"scope":"unit", "kind":"state", "type":"boolean", "meaning":"锁标反馈"},
+        "tracking": {"scope":"follower", "kind":"state", "type":"enum", "meaning":"跟踪方式与实际投入状态"},
+        "reference": {"scope":"follower", "kind":"state", "type":"id", "meaning":"实际参照色组"},
+        "vertical": {"scope":"follower", "kind":"measurement", "type":"number", "quantity":"长度", "meaning":"纵向有符号偏差"},
+        "horizontal": {"scope":"follower", "kind":"measurement", "type":"number", "quantity":"长度", "meaning":"横向有符号偏差"},
+        "tolerance": {"scope":"follower", "kind":"setpoint", "type":"limits", "meaning":"按方向核实的生效公差"},
+        "trim": {"scope":"follower", "kind":"request", "type":"parameters", "meaning":"指定方向和修正量", "requires":["registration.reference","registration.tracking","registration.locked"], "feedback":["registration.trimResult"], "effect":["registration.vertical","registration.horizontal","registration.tolerance"], "completion":"核对本次对象、方向和修正结果，随后用对应方向的有效偏差单独判断套准效果。"},
+        "trimResult": {"scope":"follower", "kind":"state", "type":"result", "meaning":"对应请求、方向与对象的修正结果，另看修正后偏差"}
+      }
+    },
+    "history": {
+      "title": "套准历史与统计",
+      "roles": ["hmi"],
+      "uses": ["registration.vertical", "registration.horizontal", "registration.reference", "registration.tolerance", "registration.locked", "recipe.activeVersion", "motion.speed"],
+      "rule": "先核实采样源、时间基准、存储与保留策略。实时值失效时仍可查看有效历史。",
+      "fields": {
+        "sample": {"scope":"follower", "kind":"record", "type":"sample", "meaning":"时间、对象、配方版本、参照、公差、分轴偏差和质量"},
+        "statistics": {"scope":"follower", "kind":"derived", "type":"statistics", "meaning":"分轴有效样本数和公差内占比"}
+      }
+    },
+    "alarms": {
+      "title": "报警与追溯",
+      "roles": ["hmi", "alarm-server", "alarm-database"],
+      "uses": ["access.permissions"],
+      "rule": "沿用已有报警源和服务，核实事件身份及时间。确认、故障消失与设备复位分别取证。",
+      "fields": {
+        "active": {"scope":"event", "kind":"state", "type":"alarm", "meaning":"源对象、故障码、等级、发生及恢复状态"},
+        "ack": {"scope":"event", "kind":"request", "type":"id", "meaning":"确认本条报警", "feedback":["alarms.acknowledged"], "completion":"按事件身份复核确认状态、操作者与时间，报警恢复和设备复位另查。"},
+        "acknowledged": {"scope":"event", "kind":"record", "type":"receipt", "meaning":"服务回读的事件、确认人和时间"},
+        "archive": {"scope":"event", "kind":"record", "type":"alarm", "meaning":"报警历史与状态变迁"}
+      }
+    },
+    "access": {
+      "title": "身份、权限与操作记录",
+      "roles": ["hmi", "user-backend", "user-database"],
+      "uses": [],
+      "rule": "沿用工程身份与授权实现，核实服务端校验和审计范围，界面按钮状态不能证明有权限。",
+      "fields": {
+        "permissions": {"scope":"session", "kind":"state", "type":"permissions", "meaning":"身份、角色及操作授权"},
+        "audit": {"scope":"session", "kind":"record", "type":"receipt", "meaning":"操作者、对象、请求、时间和结果"}
+      }
+    }
+  }
+}

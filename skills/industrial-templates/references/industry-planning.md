@@ -1,10 +1,10 @@
 # 首次生成与资料变化
 
-由 industrial-agent 在首次生成、行业要求变化或新增业务资料时执行。客户只需描述需求。保留客户原件、当前源码和已有工程记录。仅安装插件、问答和局部样式调整保持原范围。先完成工程接入，按项目分开处理。
+普通开发由 industrial-agent 按任务核实实际源码、数据流和授权范围。选取模板直接看[外置行业资源](#外置行业资源)，不要求先建档。保留客户原件、当前源码和已有工程记录。仅安装插件、问答和局部样式调整不取包。
 
-## 先查资料，再选示范
+## 已建索引的工程资料与模型
 
-从用户要求确定行业名称，如“凹版印刷”。[行业索引](industries/registry.json) 只加载匹配的清单。按需获取后从返回目录读取行业资料和模板。只读分析、安装和不需要模板的局部任务不下载资源。用工程接入时已核实的 Python，从扩展根运行以下工具。多根时每次传入已确认的 `--workspace-root 别名=绝对目录`。
+以下资料扫描、模型同步、基于模型的生成和升级仅适用于已核实主档案、扩展索引和资料读取范围的工程。未建索引时可继续普通取包及原工程适配。不得为取包自动建档。仅用户明确要求梳理时才按项目维护资料。使用已核实的 Python 从扩展根运行，多根时传已确认的 `--workspace-root 别名=绝对目录`。
 
 ```sh
 python scripts/industry.py scan --business-root "$DEMO" --industry 凹版印刷
@@ -106,21 +106,30 @@ Agent 核对原件、既有决定记录及实际工程后，只询问仍无法�
 
 ## 外置行业资源
 
-在宿主明确配置扩展入口后，按任务执行本地匹配。问答、改字和局部样式调整无需加载行业资源。
+主入口按任务执行本地匹配。无须客户手动配置扩展入口。问答、改字和局部样式调整无需加载行业资源。
 
-独立示范、单个专项技能或 3D 预设使用 fetch，不写工程模型。已有工程加 --business-root 以匹配项目版本。从扩展运行目录执行。先复用客户指定或宿主已有的适用技能，不把行业专项技能交给通用外部技能安装器。凹印包的五个专项技能位于 skills/ 下，按名称读取 SKILL.md。它们无需注册到宿主的全局技能列表。
+“写个”“写一个”“添加”和“增加”可表达新建意图。仅提及设备名时先澄清交付范围。“在已有 Demo 中”“基于当前工程”等描述指向开发位置。明确要求凹印整机 HMI 时仅取 hmi 及其两个必要依赖，明确要求整套项目时才取凹印整包。
+
+问答、只读、只要方案及拒绝模板、扩展、取包或联网的请求不自动取包。禁止连接设备和允许下载分别判断。按标识调用 fetch 时没有原始话术，主入口须先核对同一请求的限制和授权，不能去掉限制重试。签名索引更新前先在本地判断范围，歧义先澄清。刷新后原匹配范围变化时重新确认。
+
+独立示范或确认没有扩展索引时，match、fetch 均省略 --business-root。已有索引时先用 core_bridge.py 核对主档案及工程归属，ready 后为下方两个命令同时追加 `--business-root "$DEMO"`，保留版本与定制。索引不完整或范围冲突时停止相关操作，不能去掉参数重试。fetch 只获取资源，不写工程模型。按主入口校验后的来源复用，专项技能从返回的资源目录读取。
 
 ```sh
-python scripts/industry.py match --business-root "$DEMO" --request '帮我做一个凹印套准监测页面'
-python scripts/industry.py fetch --business-root "$DEMO" --request '帮我做一个凹印套准监测页面'
+python scripts/industry.py match --request '帮我做一个凹印套准监测页面'
+python scripts/industry.py fetch --request '帮我做一个凹印套准监测页面'
+```
+
+以下按标识取包的例子同样遵守上述业务根规则，按实际命中项选择一条。
+
+```sh
 python scripts/industry.py fetch --industry gravure --module hmi
 python scripts/industry.py fetch --industry transfer
 python scripts/industry.py fetch --industry campus
 ```
 
-Agent 先结合客户意图、工程说明、当前实现和资料判断任务是否确实需要模板。仅把不含凭据的任务短句作为单个参数传给 --request，保留限定词和否定信息。match 仅读取本地索引，检查工程模型、明确行业标记、登记工程中的凹印源码标记和短文本中的行业、设备类型或机型标签。其他格式和复杂语义由 Agent 按原件核实。单凭“印刷机”或“套准”不能推定凹印。匹配结果是候选，必须与已核实的业务范围一致。
+主入口结合客户意图与实际工程核实范围。仅把脱敏需求作为单个参数传给 --request，保留限定词和否定信息。无索引的匹配只依据请求与本地行业目录；有索引时才结合已登记的模型、工程和资料证据。单凭“印刷机”或“套准”不能推定凹印。匹配候选必须与已核实的业务范围一致。
 
-- decision.status 为 matched 时核对 industry、scope、module 和 evidence。完整应用按上文先 scan 再 sync，可用 sync --request 复核任务。局部示范用 fetch --request。独立获取不需要业务根。已明确行业和模块时可直接指定 --industry 与 --module，不用客户记参数。
+- decision.status 为 matched 时核对 industry、scope、module 和 evidence。按需使用 fetch，整包和单模块均可独立获取。只有已建索引且确需同步模型时才按上文先 scan 再 sync。
 - none 表示不必获取。clarify 表示线索冲突或范围不清，先用现有工程消歧，仍无法判断才询问客户。unsupported 表示本地没有已登记模板。确有生成要求且可能属于新行业时，可用 fetch --request 更新签名索引再匹配。仍无包时按无包流程开发。不把缺少 resource 的回执当作下载成功。只读问答及改文案、布局等无需调用获取命令。
 - 凹印单项可选 registration 套准监测、history 套准历史、preparation 生产准备、engineering 工艺调试、configuration 机型配置、metallic 金属部件、overview 三维总览、hmi 整机界面。hmi 需要 preparation 和 overview，依赖必须同版。多项局部功能逐项确认范围后分别取用，共用缓存。没有单独模块的功能不自动改取整包。已缓存的完整包校验通过后可直接复用。
 
@@ -189,7 +198,7 @@ python scripts/project_docs.py check --business-root "$DEMO"
 
 ## 隔离验证
 
-需要凹印、污水处理或通用静态示范参考产物时，使用业务根、插件及其他客户工作区之外的全新临时目录。不得在客户工作区创建平行工程。generate 重新核对当前资料，独占创建目录，失败不得覆盖原项目。
+以下 generate、check 依赖已核验的索引和同步模型。需要凹印、污水处理或通用静态示范参考产物时，使用业务根、插件及其他客户工作区之外的全新临时目录。不得在客户工作区创建平行工程。generate 重新核对当前资料，独占创建目录，失败不得覆盖原项目。
 
 ```sh
 python scripts/industry.py generate --business-root "$DEMO" --artifact "$SCRATCH/press"

@@ -1,4 +1,4 @@
-"""Read a preflighted external core index. Never run code from a supplied data root."""
+"""Check for an extension index, or verify it against a preflighted core index."""
 import argparse
 import json
 from pathlib import Path
@@ -42,10 +42,34 @@ def projects(root, core):
     return found
 
 
-def run(root, core, initialize=False):
+def has_index(area):
+    """Host settings alone are not an index. Never treat a partial index as a clean Demo."""
+    if not area.exists():
+        return False
+    manifest = area / 'project.json'
+    if manifest.is_symlink():
+        raise ValueError('扩展清单不能为符号链接')
+    if manifest.is_file():
+        return True
+    for item in area.iterdir():
+        if item.is_symlink():
+            raise ValueError('请核实扩展资料区的符号链接')
+        if item.name == 'python' and item.is_dir():
+            continue
+        if item.name in {'.gitignore', 'materials.json', 'python-runtime.json'} and item.is_file():
+            continue
+        raise ValueError('扩展资料区存在未核实内容但缺少 project.json，请检查索引')
+    return False
+
+
+def run(root, core=None, initialize=False):
     root = business_root(root)
-    mapping = projects(root, core)
     area = area_path(root)
+    if core is None:
+        if initialize or has_index(area):
+            raise ValueError('建档或核对已有扩展索引需要 --core-data')
+        return {'status': 'unbound', 'matchMode': 'request-only'}
+    mapping = projects(root, core)
     if initialize:
         if area.exists():
             raise ValueError('已存在扩展资料，请先只读核对，保留原有资料')
@@ -75,7 +99,7 @@ def run(root, core, initialize=False):
         for name, text in notes.items():
             create('docs/' + name, text)
         create('project.json', json.dumps(record, ensure_ascii=False, indent=2) + '\n')
-    if not area.exists():
+    if not has_index(area):
         return {'status': 'unbound', 'projects': len(mapping)}
     record = read_manifest(root, area)
     if any('workspace' in row for row in record['projects']) or {
@@ -87,12 +111,13 @@ def run(root, core, initialize=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--business-root', required=True, type=Path)
-    parser.add_argument('--core-data', required=True, type=Path)
+    parser.add_argument('--core-data', type=Path, help='核对已有索引或建档时必填，省略时只确认未建索引')
     parser.add_argument('--initialize', action='store_true', help='仅在全新资料区创建扩展项目索引')
     args = parser.parse_args()
     try:
         result = run(args.business_root, args.core_data, args.initialize)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        sys.exit(int(result['status'] != 'ready'))
+        # Only an explicit probe without a core index may succeed in request-only mode.
+        sys.exit(int(args.core_data is not None and result['status'] != 'ready'))
     except (OSError, ValueError, RuntimeError) as exc:
         sys.exit(str(exc))

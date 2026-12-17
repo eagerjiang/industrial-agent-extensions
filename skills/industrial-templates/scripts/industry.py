@@ -579,8 +579,12 @@ def run(action, root, roots, name=None, artifact=None, *, resource_version=None,
         raise ValueError('需要 --business-root')
     protected = tuple(p for p in (root, *roots.values()) if p)
     area = area_path(root) if root else None
-    if area and (area / 'project.json').exists():
-        context = workspace_context(root, area, read_manifest(root, area), roots)
+    if area:
+        # An explicit root selects indexed mode, including fetch by module ID.
+        record = read_manifest(root, area)
+        if action in ('match', 'fetch') and (record['status'] != 'ready' or not record['projects']):
+            raise ValueError('扩展索引尚未就绪，请先核对工程范围')
+        context = workspace_context(root, area, record, roots)
         if context['issues']:
             return {'errors': context['issues'], 'context': context,
                     'decision': {'status': 'clarify', 'reason': context['next']},
@@ -593,7 +597,8 @@ def run(action, root, roots, name=None, artifact=None, *, resource_version=None,
             raise ValueError('获取行业包前需完成工程预检：' + '，'.join(missing))
     # A pinned release already present locally needs no discovery request.
     pinned = source == 'auto' and old.get('resource') and not (request or resource_version)
-    registry, origins, channel = catalog(protected, None if pinned else source)
+    # Resolve ambiguous requests locally before a signed catalog refresh can use the network.
+    registry, origins, channel = catalog(protected, None if pinned or request else source)
     if pinned:
         has_pin = any(item['id'] == old['industry'] and old['version'] in item['releases']
                       for item in registry['industries'])
@@ -607,6 +612,15 @@ def run(action, root, roots, name=None, artifact=None, *, resource_version=None,
             result['decision'] = {'status': status, 'reason': '需求涉及当前技能之外的行业，请核对范围'}
             return result
         decision = industry_match.decide(request, registry, root, roots, old)
+        if (source and origins and 'packsCommit' not in channel
+                and decision['status'] in ('matched', 'unsupported')):
+            updated, origins, result['catalog'] = catalog(protected, source)
+            if updated != registry:
+                refreshed = industry_match.decide(request, updated, root, roots, old)
+                if decision['status'] == 'matched' and any(
+                        decision.get(k) != refreshed.get(k) for k in ('industry', 'scope', 'module')):
+                    refreshed = {'status': 'clarify', 'reason': '行业索引更新后匹配范围变化，请重新核实'}
+                registry, decision = updated, refreshed
         result['decision'] = decision
         if action == 'match' or decision['status'] != 'matched':
             return result
